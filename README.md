@@ -1,18 +1,9 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0A66C2&height=250&section=header&text=Bill%20Graham%20Peacemaker&fontSize=40&fontColor=ffffff&fontAlignY=30&desc=Fullstack%20Dev%20%7C%20API%20Integration%20%7C%20Fintech%20%2F%20Telecom&descAlignY=52&descSize=16&animation=fadeIn" width="100%"/>
-
-<img src="https://wsrv.nl/?url=avatars.githubusercontent.com/peacemakerbill&w=260&h=260&fit=cover&mask=circle&maxage=7d" width="130" />
-
-<br/>
-
-<a href="https://github.com/peacemakerbill">
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=600&size=22&duration=3000&pause=800&color=0A66C2&center=true&vCenter=true&width=900&lines=Building+systems+that+scale%2C+secure%2C+and+ship+on+time.;5%2B+years+across+Fintech%2C+Telecom+%26+Cloud.;Currently%3A+API+Support+Engineer+%40+Safaricom+PLC.;Java+%7C+Spring+Boot+%7C+Node.js+%7C+Flutter+%7C+Python." alt="Typing SVG" />
-</a>
+<img src="assets/header.svg" alt="Bill Graham Peacemaker. Fullstack developer, API integration, fintech and telecom." width="100%"/>
 
 [![Email](https://img.shields.io/badge/EMAIL-grahambill011%40gmail.com-0A66C2?style=for-the-badge&logo=gmail&logoColor=white)](mailto:grahambill011@gmail.com)
 [![GitHub](https://img.shields.io/badge/GITHUB-%40peacemakerbill-181717?style=for-the-badge&logo=github)](https://github.com/peacemakerbill)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://github.com/peacemakerbill)
 [![Location](https://img.shields.io/badge/LOCATION-Nairobi%2C_Kenya-1DA462?style=for-the-badge&logo=googlemaps&logoColor=white)](https://github.com/peacemakerbill)
 [![Open to Work](https://img.shields.io/badge/STATUS-Open_to_Work-FF6B35?style=for-the-badge&logo=checkmarx&logoColor=white)](mailto:grahambill011@gmail.com)
 
@@ -25,27 +16,42 @@
 <!--
 SEO KEYWORDS: Bill Graham Peacemaker, fullstack developer Kenya, backend developer Nairobi,
 API integration specialist, fintech software engineer, telecom software engineer, Safaricom
-API Support Engineer, M-Pesa integration developer, Java Spring Boot developer, Node.js
-developer Nairobi, Flutter developer Kenya, Oracle Cloud certified developer, Google Cloud
-certified developer, microservices architect, payment gateway integration engineer, REST SOAP
-GraphQL API developer, software engineer for hire Kenya, remote backend engineer Africa
+API Support Engineer, M-Pesa integration developer, M-Pesa Daraja developer, Java Spring Boot developer,
+Spring Boot 4 microservices, Flutter developer Kenya, Riverpod, Node.js developer Nairobi,
+Oracle Cloud certified developer, Google Cloud certified developer, microservices architect,
+payment gateway integration engineer, REST SOAP GraphQL API developer, AI agent developer,
+Claude tool use, smart waste management platform, Garbigo, Premisave, Daraja Agent-X,
+software engineer for hire Kenya, remote backend engineer Africa
 -->
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Platane/snk/output/github-contribution-grid-snake.svg" width="100%"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/github-contribution-grid-snake-dark.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/github-contribution-grid-snake.svg"/>
+    <img alt="My contribution graph, eaten by a snake" src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/github-contribution-grid-snake.svg" width="100%"/>
+  </picture>
 </div>
 
----
+<br/>
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=0A66C2&center=true&vCenter=true&width=450&lines=About+Me" alt="About Me" />
-</h2>
+<img src="assets/sections/about.svg" alt="About me" width="100%"/>
 
-Fullstack developer and API integration specialist with **5+ years of experience** designing, integrating, and optimizing scalable systems across **fintech**, **telecommunications**, and **cloud environments**. Currently working at **Safaricom PLC** — East Africa's largest telco — as an API Support Engineer, where I serve as the first line of defence for production integrations used by millions.
+<table width="100%">
+<tr>
+<td width="200" align="center" valign="top">
+<img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/avatar.svg" alt="Bill Graham Peacemaker" width="180"/>
+</td>
+<td valign="top">
 
-I build across the full stack: robust backends, clean APIs, and polished frontends — and I've led root cause analyses that eliminated recurring incidents, delivered mobile-first tools, and architected integrations that power mission-critical business operations.
+Fullstack developer and API integration specialist with **5+ years of experience** designing, integrating, and optimizing scalable systems across **fintech**, **telecommunications**, and **cloud environments**. At **Safaricom PLC**, East Africa's largest telco, I am an API Support Engineer and the first line of defence for production integrations used by millions.
 
-I'm especially drawn to problems at the intersection of **payments, telecom infrastructure, and developer experience** — the kind of work where a clean API design decision today saves an incident-response call at 2am six months from now.
+Away from the day job I build whole platforms in the open: **Garbigo**, a smart waste platform, **Premisave**, a real estate and payments platform, and **Daraja Agent-X**, an AI agent that prepares M-Pesa payments for you to approve. All of them are Spring Boot 4 and Java 21 services behind Flutter apps, and all of them are below.
+
+I am drawn to problems where **payments, telecom infrastructure, and developer experience** meet, the kind of work where a clean API design decision today saves an incident call at 2am six months from now.
+
+</td>
+</tr>
+</table>
 
 <div align="center">
 
@@ -53,240 +59,278 @@ I'm especially drawn to problems at the intersection of **payments, telecom infr
 
 </div>
 
----
+**Right now**
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=6B46C1&center=true&vCenter=true&width=550&lines=Work+Experience" alt="Work Experience" />
-</h2>
+- Building **Garbigo**, six repositories for collecting waste, moving money and talking to the truck.
+- Growing **Premisave** to nine repositories, from tenant rent to an AI agent that acts with your approval.
+- Supporting production APIs at **Safaricom** every day.
 
-### ![Role](https://img.shields.io/badge/ROLE-API_Support_Engineer-00A850?style=flat-square) &nbsp; ![Company](https://img.shields.io/badge/COMPANY-Safaricom_PLC-00A850?style=flat-square&logo=safaricom&logoColor=white)
-**Safaricom PLC** · Full-time · Nairobi, Kenya
+<br/>
 
-![](https://img.shields.io/badge/Kenya's_largest_telco-00A850?style=flat-square) &nbsp; ![](https://img.shields.io/badge/M--PESA_ecosystem-FF6B35?style=flat-square) &nbsp; ![](https://img.shields.io/badge/40M%2B_subscribers-0A66C2?style=flat-square)
+<img src="assets/sections/experience.svg" alt="Work experience" width="100%"/>
 
-- ![](https://img.shields.io/badge/-Primary_API_Support-F80000?style=flat-square) **First line of defence** for production API integrations — supporting enterprise and developer partners across Safaricom's ecosystem
-- ![](https://img.shields.io/badge/-Integrations-6DB33F?style=flat-square) Designed and maintained **high-availability REST/SOAP integrations** serving mission-critical telecom and fintech operations
-- ![](https://img.shields.io/badge/-Fullstack_Development-0A66C2?style=flat-square) Built and maintained **fullstack solutions** spanning backend services, APIs, and frontend dashboards used by internal teams
-- ![](https://img.shields.io/badge/-RCA_&_Optimization-FF6B35?style=flat-square) Led **root cause analysis and system optimization** cycles, measurably reducing incident recurrence rates
-- ![](https://img.shields.io/badge/-Release_Testing-6B46C1?style=flat-square) Conducted **impact assessments and release testing** for enterprise software rollouts across Oracle ERP environments
-- ![](https://img.shields.io/badge/-Backend_Architecture-339933?style=flat-square) Built scalable backend architectures using **Node.js** and microservices patterns
-- ![](https://img.shields.io/badge/-Mobile_Development-02569B?style=flat-square) Developed **mobile-first enterprise applications** using Flutter & Dart for cross-platform environments
-- ![](https://img.shields.io/badge/-IoT_&_Security-181717?style=flat-square) Delivered **secure IoT and surveillance system integrations** for enterprise clients
+<img src="assets/safaricom.svg" alt="Safaricom PLC, API Support Engineer" width="100%"/>
 
----
+- **First line of defence** for production API integrations, supporting enterprise and developer partners across Safaricom's ecosystem.
+- **High-availability REST and SOAP integrations** serving mission-critical telecom and fintech operations.
+- **Fullstack solutions** spanning backend services, APIs, and frontend dashboards used by internal teams.
+- **Root cause analysis and optimization** cycles that measurably reduced incident recurrence.
+- **Impact assessments and release testing** for enterprise software rollouts across Oracle ERP environments.
+- **Scalable backend architectures** with Node.js and microservices patterns.
+- **Mobile-first enterprise applications** in Flutter and Dart for cross-platform environments.
+- **Secure IoT and surveillance system integrations** for enterprise clients.
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=FF6B35&center=true&vCenter=true&width=550&lines=Featured+Projects" alt="Featured Projects" />
-</h2>
+<br/>
+
+<img src="assets/sections/projects.svg" alt="Projects on GitHub" width="100%"/>
 
 <div align="center">
-  <i>"Code is not just instructions for machines — it's architecture for trust."</i>
+  <i>"Code is not just instructions for machines. It's architecture for trust."</i>
 </div>
+
 <br/>
+
+### Garbigo, the smart waste platform
+
+Clients book garbage pickups and septic services and follow the truck on a map. Collectors get an optimised route. Operations, finance and support run the business from the same app. Behind it sit five Spring Boot services that share one account system, one wallet and one chat.
+
+<img src="assets/garbigo-architecture.svg" alt="Garbigo architecture: the Flutter app talks to the auth, collection, messenger, wallet and C2B Hakikisha services on MongoDB, Redis and RabbitMQ" width="100%"/>
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**Fintech Payment Gateway Integration**
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud-F80000?style=flat-square&logo=oracle&logoColor=white)
-
-End-to-end secure payment architecture with multi-currency support and real-time transaction monitoring, integrated with major East African payment rails and carrier billing systems.
+<a href="https://github.com/peacemakerbill/garbigo_auth-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-garbigo-auth-service.svg" alt="Garbigo auth service" width="100%"/></a>
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**Telecom Service Integration Platform**
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![REST API](https://img.shields.io/badge/REST_API-0A66C2?style=flat-square)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+<a href="https://github.com/peacemakerbill/garbigo-collection-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-garbigo-collection-service.svg" alt="Garbigo collection service" width="100%"/></a>
 
-Carrier-grade microservices integration platform handling IoT device management, SMS gateways, and network service APIs for enterprise clients.
+</td>
+<td width="33%" valign="top">
+
+<a href="https://github.com/peacemakerbill/garbigo-messenger-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-garbigo-messenger-service.svg" alt="Garbigo messenger service" width="100%"/></a>
 
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**Oracle ERP Analytics Dashboard**
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-003B57?style=flat-square&logo=postgresql&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-
-Executive-facing analytics pipelines pulling from Oracle HCM, SCM, and ERP modules into real-time dashboards for supply chain visibility and workforce reporting.
+<a href="https://github.com/peacemakerbill/garbigo-wallet-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-garbigo-wallet-service.svg" alt="Garbigo wallet service" width="100%"/></a>
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**Enterprise Mobile Suite (Flutter)**
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-
-Cross-platform enterprise mobile applications for field operations teams, including offline-capable data entry, push notification workflows, and secure API authentication layers.
+<a href="https://github.com/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-garbigo-c2b-hakiksha-service-m-pesa.svg" alt="Garbigo C2B Hakikisha service" width="100%"/></a>
 
 </td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
+<td width="33%" valign="top">
 
-**Premisave — Property Management Platform**
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Microservices](https://img.shields.io/badge/Microservices-1DA462?style=flat-square)
-
-Spring Boot microservice architecture for property management, covering properties, tenants, leases, maintenance requests, notices, and payments, plus a dedicated wallet service handling M-Pesa, Stripe, and PayPal disbursements.
+<a href="https://github.com/peacemakerbill/garbigo_flutter_frontend"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-garbigo-flutter-frontend.svg" alt="Garbigo Flutter app" width="100%"/></a>
 
 </td>
 </tr>
 </table>
 
----
+### Premisave, real estate and payments
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=58A6FF&center=true&vCenter=true&width=450&lines=Tech+Stack" alt="Tech Stack" />
-</h2>
+One Flutter app for every role: clients, home owners, staff and administrators. Behind it, seven Spring Boot services and an AI agent. The wallet gives every user one USD wallet across five payment rails and also powers a commercial API for merchants through the developer service. Listings handle bookings and promotions, property management handles leases, rent and inspections, and the messenger delivers chat and calls over Redis pub/sub.
 
-<div align="center">
+<img src="assets/premisave-ai-radar.svg" alt="Premisave AI agent scanning the auth, messenger, listing, wallet, property, C2B and developer services" width="100%"/>
 
-**Languages**
+<table width="100%">
+<tr>
+<td width="33%" valign="top">
 
-<img src="https://skillicons.dev/icons?i=java,python,js,csharp,cpp,dart&theme=dark" /><br/>
-![SQL](https://img.shields.io/badge/SQL-003B57?style=for-the-badge&logo=postgresql&logoColor=white)
+<a href="https://github.com/peacemakerbill/premisave_auth_service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-auth-service.svg" alt="Premisave auth service" width="100%"/></a>
 
-**Frameworks & Platforms**
+</td>
+<td width="33%" valign="top">
 
-<img src="https://skillicons.dev/icons?i=spring,nodejs,django,react,nextjs,flutter,dotnet&theme=dark" />
+<a href="https://github.com/peacemakerbill/premisave-wallet-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-wallet-service.svg" alt="Premisave wallet service" width="100%"/></a>
 
-**Cloud & DevOps**
+</td>
+<td width="33%" valign="top">
 
-<img src="https://skillicons.dev/icons?i=oracle,gcp,docker,git,kubernetes,githubactions&theme=dark" />
+<a href="https://github.com/peacemakerbill/premisave-listing-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-listing-service.svg" alt="Premisave listing service" width="100%"/></a>
 
-**Databases**
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
 
-<img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis&theme=dark" />
+<a href="https://github.com/peacemakerbill/premisave-property-management-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-property-management-service.svg" alt="Premisave property management service" width="100%"/></a>
 
-**Integration & Protocols**
+</td>
+<td width="33%" valign="top">
 
-![REST](https://img.shields.io/badge/REST_API-0A66C2?style=for-the-badge)
-![SOAP](https://img.shields.io/badge/SOAP-6B46C1?style=for-the-badge)
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white)
-![Microservices](https://img.shields.io/badge/Microservices-1DA462?style=for-the-badge)
-![IoT](https://img.shields.io/badge/IoT_Systems-FF6B35?style=for-the-badge)
-![M-Pesa](https://img.shields.io/badge/M--PESA-1DA462?style=for-the-badge)
-![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
-![PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)
+<a href="https://github.com/peacemakerbill/premisave-messenger-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-messenger-service.svg" alt="Premisave messenger service" width="100%"/></a>
 
-</div>
+</td>
+<td width="33%" valign="top">
 
----
+<a href="https://github.com/peacemakerbill/premisave-developer-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-developer-service.svg" alt="Premisave developer service" width="100%"/></a>
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=F7DF1E&center=true&vCenter=true&width=650&lines=Certifications+%26+Education" alt="Certifications and Education" />
-</h2>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
 
-| Certification / Qualification | Issuer | Status |
+<a href="https://github.com/peacemakerbill/premisave-ai-service"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-ai-service.svg" alt="Premisave AI service" width="100%"/></a>
+
+</td>
+<td width="33%" valign="top">
+
+<a href="https://github.com/peacemakerbill/premisave-c2b-hakikisha-service-m-pesa"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-c2b-hakikisha-service-m-pesa.svg" alt="Premisave C2B Hakikisha service" width="100%"/></a>
+
+</td>
+<td width="33%" valign="top">
+
+<a href="https://github.com/peacemakerbill/premisave_flutter_frontend"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-premisave-flutter-frontend.svg" alt="Premisave Flutter app" width="100%"/></a>
+
+</td>
+</tr>
+</table>
+
+### Daraja Agent-X, an AI agent for M-Pesa
+
+Customers chat in English or Swahili by text, voice note, photo or shared location. The assistant understands "send 500 to Mama" or "pay Paybill 888880 account 1234" and prepares it. The customer approves on their own phone and finishes inside M-Pesa. The assistant never moves money itself.
+
+<img src="assets/agentx-flow.svg" alt="Daraja Agent-X: chat, prepare, approve and pay inside M-Pesa" width="100%"/>
+
+<table width="100%">
+<tr>
+<td width="33%" valign="top">
+
+<a href="https://github.com/peacemakerbill/mpesa-ai-agent"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-mpesa-ai-agent.svg" alt="Daraja Agent-X" width="100%"/></a>
+
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
+
+### Earlier work
+
+<table width="100%">
+<tr>
+<td width="33%" valign="top">
+
+<a href="https://github.com/peacemakerbill/nawassco_flutter_frontend"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-nawassco-flutter-frontend.svg" alt="NAWASSCO Flutter app" width="100%"/></a>
+
+</td>
+<td width="33%" valign="top">
+
+<a href="https://github.com/peacemakerbill/nawassco_node_backend"><img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/repo-nawassco-node-backend.svg" alt="NAWASSCO Node backend" width="100%"/></a>
+
+</td>
+<td width="33%"></td>
+</tr>
+</table>
+
+<br/>
+
+<img src="assets/sections/stack.svg" alt="Tech stack" width="100%"/>
+
+<img src="assets/stack.svg" alt="Tech stack: Java, Dart, Python, JavaScript, Spring Boot, Flutter, Riverpod, Node.js, MongoDB, Redis, RabbitMQ, Docker, Oracle Cloud, Google Cloud, M-Pesa Daraja, Stripe, PayPal, Claude and more" width="100%"/>
+
+<br/>
+
+<img src="assets/sections/credentials.svg" alt="Certifications and education" width="100%"/>
+
+| Certification or qualification | Issuer | Status |
 |---|---|---|
-| ![](https://img.shields.io/badge/Oracle_Cloud_Infrastructure-F80000?style=flat-square&logo=oracle&logoColor=white) | Oracle | ![](https://img.shields.io/badge/CERTIFIED-1DA462?style=flat-square) |
-| ![](https://img.shields.io/badge/Google_Cloud_Associate-4285F4?style=flat-square&logo=googlecloud&logoColor=white) | Google | ![](https://img.shields.io/badge/CERTIFIED-1DA462?style=flat-square) |
-| ![](https://img.shields.io/badge/BSc._Information_%26_Communication_Technology_Management-181717?style=flat-square) | *Maseno University · 2019–2023* | ![](https://img.shields.io/badge/GRADUATE-0A66C2?style=flat-square) |
+| **Oracle Cloud Infrastructure** | Oracle | Certified |
+| **Google Cloud Associate** | Google | Certified |
+| **BSc. Information and Communication Technology Management** | Maseno University, 2019 to 2023 | Graduate |
 
----
+<br/>
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=1DA462&center=true&vCenter=true&width=650&lines=Core+Domain+Expertise" alt="Core Domain Expertise" />
-</h2>
+<img src="assets/sections/expertise.svg" alt="Core domain expertise" width="100%"/>
 
-| Domain | What I Do |
+| Domain | What I do |
 |---|---|
-| ![](https://img.shields.io/badge/Fullstack_Development-F05032?style=flat-square) | End-to-end web development — backend APIs, databases, and frontend UIs from a single codebase |
-| ![](https://img.shields.io/badge/Fintech_%26_Payments-1DA462?style=flat-square) | Secure payment architectures, transaction flows, financial APIs, mobile money integrations |
-| ![](https://img.shields.io/badge/Telecommunications-00A850?style=flat-square) | Carrier-grade integrations, IoT systems, network services, SMS gateway APIs |
-| ![](https://img.shields.io/badge/ERP_%2F_HCM_%2F_SCM-6B46C1?style=flat-square) | Oracle ERP, enterprise resource planning, HR & supply chain modules |
-| ![](https://img.shields.io/badge/API_Integrations-0A66C2?style=flat-square) | REST, SOAP, GraphQL, microservices, partner onboarding & support |
-| ![](https://img.shields.io/badge/Cloud_%26_DevOps-4285F4?style=flat-square) | Oracle Cloud, Google Cloud, containerisation, CI/CD pipelines |
-| ![](https://img.shields.io/badge/Mobile_Development-02569B?style=flat-square) | Flutter & Dart, cross-platform enterprise tools, offline-capable apps |
+| **Fullstack development** | End-to-end web development: backend APIs, databases, and frontend UIs from a single codebase |
+| **Fintech and payments** | Secure payment architectures, wallets and ledgers, transaction flows, financial APIs, mobile money integrations |
+| **Telecommunications** | Carrier-grade integrations, IoT systems, network services, SMS gateway APIs |
+| **ERP, HCM and SCM** | Oracle ERP, enterprise resource planning, HR and supply chain modules |
+| **API integrations** | REST, SOAP, GraphQL, microservices, partner onboarding and support |
+| **AI agents** | Tool-calling assistants with approval steps, Claude, DeepSeek and OpenAI behind one service |
+| **Cloud and DevOps** | Oracle Cloud, Google Cloud, containerisation, CI/CD pipelines |
+| **Mobile development** | Flutter and Dart, cross-platform enterprise tools, offline-capable apps |
 
----
+<br/>
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=0A66C2&center=true&vCenter=true&width=450&lines=How+I+Work" alt="How I Work" />
-</h2>
+<img src="assets/sections/working.svg" alt="How I work" width="100%"/>
 
-- **Reliability first** — I treat production incidents as a design signal, not just a ticket to close; root cause analysis is a standing habit, not a one-off exercise.
-- **Documentation as a deliverable** — clean API contracts and readable commit history so the next engineer (often future me) doesn't have to guess.
-- **Security by default** — authentication, encryption, and least-privilege access are baked into integrations from day one, not retrofitted.
-- **Conventional commits, clean branches** — I keep history readable so releases and rollbacks stay boring, in the good way.
+- **Reliability first.** I treat production incidents as a design signal, not just a ticket to close. Root cause analysis is a standing habit, not a one-off exercise.
+- **Documentation as a deliverable.** Clean API contracts, Postman collections and readable commit history so the next engineer, often future me, does not have to guess.
+- **Security by default.** Authentication, encryption, rate limits and least-privilege access are baked into integrations from day one, not retrofitted.
+- **Approval before action.** Anything that moves money or changes data shows what it will do and waits for a yes.
+- **Conventional commits, clean branches.** I keep history readable so releases and rollbacks stay boring, in the good way.
 
----
+<br/>
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=58A6FF&center=true&vCenter=true&width=500&lines=GitHub+Analytics" alt="GitHub Analytics" />
-</h2>
+<img src="assets/sections/analytics.svg" alt="GitHub analytics" width="100%"/>
 
 <div align="center">
-  <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api?username=peacemakerbill&show_icons=true&theme=radical&include_all_commits=true&count_private=true&hide_border=true"/>
-  <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=peacemakerbill&layout=compact&langs_count=8&theme=radical&hide_border=true"/>
+  <img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/stats.svg" alt="GitHub stats" width="49%"/>
+  <img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/languages.svg" alt="Top languages" width="49%"/>
 </div>
 
 <div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=peacemakerbill&theme=radical" />
+  <img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/streak.svg" alt="Contribution streak" width="98%"/>
 </div>
 
 <div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=peacemakerbill&theme=radical" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=peacemakerbill&theme=radical" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=peacemakerbill&theme=radical" alt="Profile details" />
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com/?user=peacemakerbill&theme=radical&hide_border=true" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=peacemakerbill&theme=radical" alt="Repos per language" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=peacemakerbill&theme=radical" alt="Most commits per language" />
 </div>
 
-<!-- Trophy: generated by .github/workflows/profile-cards.yml and committed to the "output" branch,
-     instead of pulling live from a third-party Vercel instance. -->
+<!-- Trophy and activity graph are generated by .github/workflows/profile-cards.yml and committed to the "output" branch,
+     instead of pulling live from a third-party instance. -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/trophy.svg" />
+  <img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/trophy.svg" alt="GitHub trophies" />
 </div>
 
-<!-- Activity graph: generated by .github/workflows/profile-cards.yml and committed to the "output" branch,
-     instead of pulling live from a third-party Vercel/Heroku/Cyclic instance. -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/activity-graph.svg" width="100%"/>
+  <img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/activity-graph.svg" alt="Contribution activity graph" width="100%"/>
 </div>
 
----
+<br/>
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=FF6B35&center=true&vCenter=true&width=400&lines=Let's+Connect" alt="Let's Connect" />
-</h2>
+<img src="assets/sections/connect.svg" alt="Let's connect" width="100%"/>
 
 <div align="center">
 
-I'm currently **open to new opportunities** — senior engineering roles, enterprise consulting, and technical partnerships in fintech, telecom, or cloud-heavy environments. If you're hiring a backend developer, API integration specialist, or fullstack engineer with fintech and telecom domain depth, let's talk.
+I am currently **open to new opportunities**: senior engineering roles, enterprise consulting, and technical partnerships in fintech, telecom, or cloud-heavy environments. If you are hiring a backend developer, API integration specialist, or fullstack engineer with fintech and telecom depth, let's talk.
 
 [![Email Me](https://img.shields.io/badge/EMAIL_ME-grahambill011%40gmail.com-FF6B35?style=for-the-badge&logo=gmail&logoColor=white)](mailto:grahambill011@gmail.com)
 [![GitHub](https://img.shields.io/badge/FOLLOW_ON_GITHUB-%40peacemakerbill-181717?style=for-the-badge&logo=github)](https://github.com/peacemakerbill)
 
 </div>
 
----
+<br/>
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=32&duration=2500&pause=1000&color=FF6B35&center=true&vCenter=true&width=450&lines=Support+My+Work" alt="Support My Work" />
-</h2>
+<img src="assets/sections/support.svg" alt="Support my work" width="100%"/>
 
 <div align="center">
 
-If my projects or open-source contributions have helped you, consider supporting the work.
+If my projects or open-source work have helped you, consider supporting it.
 
 [![PayPal](https://img.shields.io/badge/PayPal-Buy_Me_a_Coffee-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=grahambill011@gmail.com&currency_code=USD)
 &nbsp;
-[![M-Pesa](https://img.shields.io/badge/M--PESA-%2B254_790_613_916-1DA462?style=for-the-badge&logo=safaricom&logoColor=white)](tel:+254790613916)
+[![M-Pesa](https://img.shields.io/badge/M--PESA-%2B254_790_613_916-1DA462?style=for-the-badge)](tel:+254790613916)
 
 *M-Pesa: send to* **+254 790 613 916**
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=1DA462&height=120&section=footer" width="100%"/>
+<br/>
+
+<img src="assets/footer.svg" alt="Enterprise systems should be scalable, secure, and seamless." width="100%"/>
