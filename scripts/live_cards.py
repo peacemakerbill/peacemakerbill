@@ -1,7 +1,8 @@
 """Builds the live profile cards from the GitHub API: stats, languages, streak, one card per repository and the avatar.
 
 Run by .github/workflows/profile-cards.yml every day. Needs a token in GH_TOKEN (the workflow passes PROFILE_TOKEN if you
-saved one, otherwise the built in GITHUB_TOKEN). Standard library only.
+saved one, otherwise the built in GITHUB_TOKEN). Standard library only. Same look as build_assets.py: flat, neutral, one accent,
+light and dark by itself.
 
     python3 scripts/live_cards.py --out dist
     python3 scripts/live_cards.py --out /tmp/preview --sample     (made up numbers, only to look at the layout)
@@ -18,13 +19,12 @@ import urllib.request
 import zlib
 
 sys.path.insert(0, os.path.dirname(__file__))
-from svgkit import *  # noqa
+from svgkit import T, esc, rect, svg, wrap  # noqa
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "peacemakerbill")
 API = "https://api.github.com/graphql"
 
-# Repositories that get a card, with the colour of their family and a fallback blurb used when GitHub has no description.
-GROUPS = {"garbigo": GREEN, "premisave": BLUE, "agentx": PURPLE, "earlier": ORANGE}
+# Repositories that get a card, and the family each belongs to. FALLBACK is used when GitHub has no description.
 CARDS = {
     "garbigo_auth-service": "garbigo", "garbigo-collection-service": "garbigo", "garbigo-messenger-service": "garbigo",
     "garbigo-wallet-service": "garbigo", "garbigo-c2b-hakiksha-service_m-pesa": "garbigo", "garbigo_flutter_frontend": "garbigo",
@@ -130,92 +130,75 @@ def sample():
     random.seed(4)
     today = dt.date.today()
     days = {(today - dt.timedelta(days=i)).isoformat(): (random.randint(1, 9) if random.random() > 0.15 else 0) for i in range(280)}
-    langs = [("Java", "#b07219", 640), ("Dart", "#00B4AB", 420), ("TypeScript", "#3178c6", 120), ("Python", "#3572A5", 60), ("HTML", "#e34c26", 90), ("Shell", "#89e051", 30)]
+    langs = [("Dart", "#00B4AB", 403), ("Java", "#b07219", 259), ("HTML", "#e34c26", 224), ("TypeScript", "#3178c6", 80), ("Python", "#3572A5", 22), ("JavaScript", "#f1e05a", 3), ("Shell", "#89e051", 9)]
     repos = []
     for n in CARDS:
         repos.append({"name": n, "description": "Garbigo wallet service: wallets, deposits, withdrawals and currency conversion with M-Pesa, Stripe and crypto (NOWPayments), plus B2C Hakikisha name checks on phone numbers. Spring Boot 4, Java 21, MongoDB.", "stargazerCount": 0, "forkCount": 0, "pushedAt": "2026-12-03T10:00:00Z", "isArchived": False,
                       "primaryLanguage": {"name": "Java" if "flutter" not in n else "Dart", "color": "#b07219" if "flutter" not in n else "#00B4AB"},
                       "languages": {"edges": [{"size": s, "node": {"name": l, "color": c}} for l, c, s in langs]},
                       "repositoryTopics": {"nodes": [{"topic": {"name": t}} for t in ("spring-boot", "java", "mongodb")]}})
-    return {"name": "Bill Graham Peacemaker", "login": LOGIN, "created": "2026-03-01T00:00:00Z", "avatar": None, "followers": 3, "following": 5,
-            "prs": 12, "issues": 4, "repo_count": 20, "stars": 7, "commits": 1200, "contributions": 1500, "reviews": 0, "days": days, "repos": repos}
+    return {"name": "Bill Graham Peacemaker", "login": LOGIN, "created": "2026-03-01T00:00:00Z", "avatar": None, "followers": 26, "following": 29,
+            "prs": 12, "issues": 4, "repo_count": 20, "stars": 17, "commits": 1531, "contributions": 1553, "reviews": 0, "days": days, "repos": repos}
 
 
 # --------------------------------------------------------------- rendering
-SHARED_STYLE = f"""
-@keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
-@keyframes sweep{{from{{transform:translateX(-120%)}}to{{transform:translateX(320%)}}}}
-@keyframes draw{{from{{stroke-dashoffset:var(--len)}}to{{stroke-dashoffset:0}}}}
-@keyframes pulse{{0%,100%{{opacity:.55}}50%{{opacity:1}}}}
-.r{{animation:rise .8s ease-out backwards}}
-.lab{{font:700 12px {MONO};letter-spacing:3px;fill:{MUTED}}}
-"""
+ICON_REPO = ("M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z")
+ICON_STAR = ("M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z")
+ICON_FORK = ("M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z")
 
 
-def card_bg(w, h, c1=BLUE, c2=GREEN):
-    return (f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="18" fill="{CARD}" stroke="{EDGE}"/>'
-            f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="18" fill="url(#wash)"/>'), \
-           grad("wash", [(0, c1, 0.12), (0.6, c1, 0.0), (1, c2, 0.08)], "0", "0", "1", "1")
+def icon(path, x, y, cls="dim", scale=1):
+    return f'<path d="{path}" class="{cls}" transform="translate({x} {y}) scale({scale})"/>'
 
 
 def stats_card(d):
-    W, H = 600, 280
-    bg, wash = card_bg(W, H)
+    W, H = 436, 236
     age_days = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(d["created"].replace("Z", "+00:00"))).days
-    age = f"{age_days // 365} y" if age_days >= 365 else f"{max(age_days // 30, 1)} mo"
-    tiles = [("Contributions", d["contributions"], BLUE), ("Commits", d["commits"], GREEN), ("Pull requests", d["prs"], PURPLE),
-             ("Issues", d["issues"], ORANGE), ("Stars earned", d["stars"], GOLD), ("Public repos", d["repo_count"], PINK)]
-    b = [bg, f'<text x="28" y="40" class="lab">GITHUB STATS</text>',
-         text(28, 72, d["name"], 22, TEXT, 800), text(W - 28, 72, f"@{d['login']}", 14, MUTED, 600, "end", MONO)]
-    for i, (label, val, col) in enumerate(tiles):
-        x = 28 + (i % 3) * 184
-        y = 98 + (i // 3) * 80
-        b.append(f'<g class="r" style="animation-delay:{0.1 + i * 0.1}s"><rect x="{x}" y="{y}" width="170" height="68" rx="12" fill="{col}" fill-opacity="0.09" stroke="{col}" stroke-opacity="0.4"/>'
-                 f'<text x="{x + 14}" y="{y + 38}" font-family="{FONT}" font-size="28" font-weight="800" fill="{col}">{fmt(val)}</text>'
-                 f'<text x="{x + 14}" y="{y + 57}" font-family="{FONT}" font-size="12" font-weight="600" fill="{MUTED}">{label}</text>'
-                 f'<rect x="{x + 14}" y="{y + 63}" width="40" height="2" rx="1" fill="{col}"><animate attributeName="width" values="0;40;{150 if i % 2 else 60};40" dur="6s" repeatCount="indefinite"/></rect></g>')
-    b.append(text(28, 266, f"{fmt(d['followers'])} followers  ·  {fmt(d['following'])} following  ·  on GitHub for {age}", 12.5, MUTED, 600))
-    return svg(W, H, "".join(b), wash, SHARED_STYLE, "GitHub stats", f"{d['contributions']} contributions, {d['commits']} commits")
+    age = f"{age_days // 365} years" if age_days >= 365 else f"{max(age_days // 30, 1)} months"
+    tiles = [("Contributions", d["contributions"]), ("Commits", d["commits"]), ("Pull requests", d["prs"]),
+             ("Issues", d["issues"]), ("Stars earned", d["stars"]), ("Public repos", d["repo_count"])]
+    b = [rect(0, 0, W, H, "card"), T(20, 36, d["name"], "ink bb", 16), T(W - 20, 36, f"@{d['login']}", "dim", 12, "end", True),
+         f'<line x1="1" y1="52.5" x2="{W - 1}" y2="52.5" class="ln"/>']
+    for i, (label, val) in enumerate(tiles):
+        x = 20 + (i % 3) * 132
+        y = 98 + (i // 3) * 66
+        b.append(f'<g class="rise" style="animation-delay:{i * 0.07:.2f}s">' + T(x, y, fmt(val), "ink bb", 26) + T(x, y + 20, label, "dim", 12) + "</g>")
+    b.append(f'<line x1="1" y1="202.5" x2="{W - 1}" y2="202.5" class="ln"/>')
+    b.append(T(20, 224, f"{fmt(d['followers'])} followers  ·  {fmt(d['following'])} following  ·  on GitHub for {age}", "dim", 12))
+    return svg(W, H, "".join(b), "GitHub stats", f"{d['contributions']} contributions, {d['commits']} commits, {d['stars']} stars, {d['repo_count']} public repositories")
 
 
 def languages_card(d):
-    W, H = 600, 280
-    bg, wash = card_bg(W, H, PURPLE, BLUE)
+    W, H = 436, 236
     tot = {}
     for r in d["repos"]:
         if r.get("isArchived"):
             continue
         for e in r["languages"]["edges"]:
             n = e["node"]
-            t = tot.setdefault(n["name"], [0, n["color"] or "#8b9bb4"])
+            t = tot.setdefault(n["name"], [0, n["color"] or "#8b949e"])
             t[0] += e["size"]
     items = sorted(tot.items(), key=lambda kv: -kv[1][0])
     total = sum(v[0] for _, v in items) or 1
-    top = items[:6]
+    top = items[:7]
     rest = total - sum(v[0] for _, v in top)
-    segs = [(n, v[1], v[0] / total) for n, v in top] + ([("Other", "#586377", rest / total)] if rest > 0 else [])
-    cx, cy, r = 150, 164, 78
-    circ = 2 * math.pi * r
-    b = [bg, f'<text x="28" y="40" class="lab">TOP LANGUAGES</text>',
-         f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{EDGE}" stroke-width="22"/>']
-    off = 0
+    segs = [(n, v[1], v[0] / total) for n, v in top] + ([("Other", "#8b949e", rest / total)] if rest > 0.0005 else [])
+    bx, bw, by, bh = 20, W - 40, 62, 10
+    b = [rect(0, 0, W, H, "card"), T(20, 36, "Top languages", "ink bb", 16), T(W - 20, 36, f"{len(items)} in total", "dim", 12, "end")]
+    bars, x = [], bx
     for i, (n, col, frac) in enumerate(segs):
-        ln = max(frac * circ - 2, 0.5)
-        b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{col}" stroke-width="22" stroke-dasharray="{ln:.2f} {circ - ln:.2f}" stroke-dashoffset="{-off:.2f}" '
-                 f'transform="rotate(-90 {cx} {cy})" style="--len:{ln:.1f};animation:fade .9s ease-out backwards;animation-delay:{i * 0.15}s"/>')
-        off += frac * circ
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 22}" stroke="{BLUE}" stroke-opacity="0.25" stroke-dasharray="2 10" stroke-width="1.5"><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="40s" repeatCount="indefinite"/></circle>')
-    b.append(text(cx, cy - 2, str(len(items)), 30, TEXT, 800, "middle"))
-    b.append(text(cx, cy + 20, "languages", 12, MUTED, 600, "middle"))
+        w = frac * bw
+        bars.append(f'<rect class="fade" style="animation-delay:{i * 0.08:.2f}s" x="{x:.2f}" y="{by}" width="{max(w - 2, 1):.2f}" height="{bh}" rx="2" fill="{col}"/>')
+        x += w
+    b.append("".join(bars))
     for i, (n, col, frac) in enumerate(segs):
-        y = 76 + i * 29
-        b.append(f'<g class="r" style="animation-delay:{0.2 + i * 0.08}s"><circle cx="304" cy="{y}" r="6" fill="{col}"/>'
-                 f'<text x="320" y="{y + 5}" font-family="{FONT}" font-size="14" font-weight="700" fill="{TEXT}">{esc(n)}</text>'
-                 f'<text x="{W - 28}" y="{y + 5}" text-anchor="end" font-family="{MONO}" font-size="13" font-weight="700" fill="{MUTED}">{frac * 100:.1f}%</text>'
-                 f'<rect x="320" y="{y + 11}" width="{W - 28 - 320}" height="3" rx="1.5" fill="{EDGE}"/>'
-                 f'<rect x="320" y="{y + 11}" width="{(W - 348) * frac:.1f}" height="3" rx="1.5" fill="{col}"/></g>')
-    style = SHARED_STYLE + "@keyframes fade{from{opacity:0}to{opacity:1}}"
-    return svg(W, H, "".join(b), wash, style, "Top languages", ", ".join(n for n, _, _ in segs))
+        cx = 20 + (i // 4) * 212
+        y = 106 + (i % 4) * 28
+        b.append(f'<g class="fade" style="animation-delay:{0.3 + i * 0.07:.2f}s"><circle cx="{cx + 5}" cy="{y - 4}" r="5" fill="{col}"/>'
+                 + T(cx + 18, y, n, "ink b", 13) + T(cx + 184, y, f"{frac * 100:.1f}%", "dim", 12, "end", True) + "</g>")
+    b.append(f'<line x1="1" y1="202.5" x2="{W - 1}" y2="202.5" class="ln"/>')
+    b.append(T(20, 224, "By code size across public repositories", "dim", 12))
+    return svg(W, H, "".join(b), "Top languages", ", ".join(f"{n} {f * 100:.0f}%" for n, _, f in segs))
 
 
 def streaks(days):
@@ -235,7 +218,7 @@ def streaks(days):
         else:
             run = 0
             prev = None
-    # current streak counts back from today, or from yesterday if today has nothing yet
+    # the current streak counts back from today, or from yesterday if today has nothing yet
     d = today
     if days.get(d.isoformat(), 0) == 0:
         d -= dt.timedelta(days=1)
@@ -246,83 +229,70 @@ def streaks(days):
 
 
 def streak_card(d):
-    W, H = 1200, 220
-    bg, wash = card_bg(W, H, ORANGE, GREEN)
+    W, H, WEEKS = 880, 236, 40
     cur, longest, best_end = streaks(d["days"])
-    ending = best_end.strftime("%d %b %Y") if best_end else "n/a"
-    cols = [("Total contributions", fmt(d["contributions"]), "since joining GitHub", BLUE, 1.0),
-            ("Current streak", str(cur), "days in a row", ORANGE, min(cur / max(longest, 1), 1)),
-            ("Longest streak", str(longest), f"days, ending {ending}", GREEN, 1.0)]
-    b = [bg, f'<text x="32" y="42" class="lab">CONTRIBUTION STREAK</text>']
-    r = 58
-    circ = 2 * math.pi * r
-    for i, (label, big, sub, col, frac) in enumerate(cols):
-        cx = 120 + i * 400
-        size = 38 if len(big) < 5 else 30
-        b.append(f'<g class="r" style="animation-delay:{i * 0.2}s">'
-                 f'<circle cx="{cx}" cy="132" r="{r}" stroke="{EDGE}" stroke-width="8"/>'
-                 f'<circle cx="{cx}" cy="132" r="{r}" stroke="{col}" stroke-width="8" stroke-linecap="round" '
-                 f'stroke-dasharray="{max(frac * circ, 1):.1f} {circ:.1f}" transform="rotate(-90 {cx} 132)">'
-                 f'<animate attributeName="stroke-dasharray" values="0 {circ:.1f};{max(frac * circ, 1):.1f} {circ:.1f}" dur="1.6s" fill="freeze"/></circle>'
-                 f'<text x="{cx}" y="{132 + size * 0.35:.0f}" text-anchor="middle" font-family="{FONT}" font-size="{size}" font-weight="800" fill="{col}">{big}</text>'
-                 f'<text x="{cx + r + 26}" y="124" font-family="{FONT}" font-size="15" font-weight="700" fill="{TEXT}">{label}</text>'
-                 f'<text x="{cx + r + 26}" y="146" font-family="{FONT}" font-size="12.5" fill="{MUTED}">{esc(sub)}</text></g>')
-    return svg(W, H, "".join(b), wash, SHARED_STYLE, "Contribution streak", f"current {cur}, longest {longest}")
+    today = dt.date.today()
+    last_sunday = today - dt.timedelta(days=(today.weekday() + 1) % 7)
+    first = last_sunday - dt.timedelta(weeks=WEEKS - 1)
+    counts = sorted(c for k, c in d["days"].items() if c > 0 and dt.date.fromisoformat(k) >= first)
 
+    def level(c):
+        if c <= 0 or not counts:
+            return 0
+        q = [counts[int(len(counts) * f)] for f in (0.25, 0.5, 0.75)]
+        return 1 + sum(c > t for t in q)
 
-def wrap(s, width=50, lines=2):
-    words, out, line = (s or "").split(), [], ""
-    for w in words:
-        if len(line) + len(w) + 1 > width:
-            out.append(line)
-            line = w
-            if len(out) == lines:
-                break
-        else:
-            line = f"{line} {w}".strip()
-    if len(out) < lines and line:
-        out.append(line)
-    if len(out) == lines and len(" ".join(words)) > len(" ".join(out)):
-        out[-1] = out[-1][: width - 1].rstrip(" ,.;") + "..."
-    return out
+    b = [rect(0, 0, W, H, "card"), T(20, 36, "Contributions", "ink bb", 16),
+         T(W - 20, 36, f"last {WEEKS} weeks", "dim", 12, "end")]
+    ending = best_end.strftime("%d %b %Y") if best_end else "none yet"
+    rows = [(fmt(d["contributions"]), "", "Contributions since joining"),
+            (str(cur), " days" if cur != 1 else " day", "Current streak"),
+            (str(longest), " days" if longest != 1 else " day", f"Longest streak, ended {ending}")]
+    for i, (val, unit, label) in enumerate(rows):
+        y = 88 + i * 56
+        num = (f'<text x="20" y="{y}" class="sans ink bb" font-size="26">{esc(val)}'
+               f'<tspan class="dim" font-size="14" font-weight="400">{esc(unit)}</tspan></text>')
+        b.append(f'<g class="rise" style="animation-delay:{i * 0.1:.1f}s">{num}' + T(20, y + 19, label, "dim", 12) + "</g>")
+    x0, pitch, cell = 240, 16, 13
+    y0 = 72
+    for w in range(WEEKS):
+        col = []
+        for r in range(7):
+            day = first + dt.timedelta(weeks=w, days=r)
+            if day > today:
+                continue
+            lv = level(d["days"].get(day.isoformat(), 0))
+            col.append(f'<rect x="{x0 + w * pitch}" y="{y0 + r * pitch}" width="{cell}" height="{cell}" rx="2" class="c{lv}"/>')
+        b.append(f'<g class="fade" style="animation-delay:{w * 0.025:.3f}s">{"".join(col)}</g>')
+    right = x0 + WEEKS * pitch - 3
+    ly = y0 + 7 * pitch + 18
+    cells_end = right - 34
+    b.append(T(right, ly + 10, "More", "dim", 11, "end"))
+    for k in range(5):
+        b.append(f'<rect x="{cells_end - (5 - k) * pitch + 3}" y="{ly}" width="{cell}" height="{cell}" rx="2" class="c{k}"/>')
+    b.append(T(cells_end - 5 * pitch - 3, ly + 10, "Less", "dim", 11, "end"))
+    return svg(W, H, "".join(b), "Contributions", f"{d['contributions']} contributions, current streak {cur} days, longest {longest} days")
 
 
 def repo_card(r, group):
-    W, H = 400, 186
-    col = GROUPS[group]
+    W, H = 436, 150
     name = r["name"]
     desc = r.get("description") or FALLBACK.get(name, "")
-    bg, wash = card_bg(W, H, col, col)
-    b = [bg, f'<rect x="1" y="14" width="4" height="{H - 28}" rx="2" fill="{col}"/>',
-         f'<g transform="translate(24 24)"><rect width="18" height="22" rx="3" stroke="{col}" stroke-width="1.8"/><path d="M5 6h8M5 11h8" stroke="{col}" stroke-width="1.6" stroke-linecap="round"/></g>',
-         f'<text x="52" y="42" font-family="{FONT}" font-size="{16.5 if len(name) <= 30 else 14}" font-weight="800" fill="{TEXT}">{esc(name if len(name) <= 44 else name[:43] + "...")}</text>']
-    for i, ln in enumerate(wrap(desc, 56, 3)):
-        b.append(f'<text x="24" y="{72 + i * 18}" font-family="{FONT}" font-size="12.5" fill="{MUTED}">{esc(ln)}</text>')
-    topics = [t["topic"]["name"] for t in r["repositoryTopics"]["nodes"]][:3]
-    x = 24
-    for t in topics:
-        w = len(t) * 6.6 + 18
-        if x + w > W - 20:
-            break
-        b.append(f'<rect x="{x}" y="128" width="{w:.0f}" height="20" rx="10" fill="{col}" fill-opacity="0.12" stroke="{col}" stroke-opacity="0.4"/>'
-                 f'<text x="{x + w / 2:.0f}" y="142" text-anchor="middle" font-family="{FONT}" font-size="10.5" font-weight="600" fill="{col}">{esc(t)}</text>')
-        x += w + 6
+    b = [rect(0, 0, W, H, "card"), icon(ICON_REPO, 20, 20, "dim"),
+         T(44, 33, name if len(name) <= 42 else name[:41] + "...", "acc bb", 14 if len(name) <= 34 else 13)]
+    for i, ln in enumerate(wrap(desc, 58, 3)):
+        b.append(T(20, 62 + i * 18, ln, "dim", 12.5))
+    y = 132
+    x = 20
     pl = r.get("primaryLanguage") or {}
-    y = 170
-    cx = 24
     if pl:
-        b.append(f'<circle cx="{cx + 5}" cy="{y - 4}" r="5" fill="{pl.get("color") or MUTED}"/><text x="{cx + 16}" y="{y}" font-family="{FONT}" font-size="12" font-weight="600" fill="{TEXT}">{esc(pl["name"])}</text>')
-        cx += 16 + len(pl["name"]) * 7 + 14
-    b.append(f'<path d="M{cx + 6} {y - 11} l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7z" fill="{GOLD}"/>'
-             f'<text x="{cx + 20}" y="{y}" font-family="{FONT}" font-size="12" font-weight="600" fill="{TEXT}">{r["stargazerCount"]}</text>')
-    cx += 20 + len(str(r["stargazerCount"])) * 7 + 12
-    b.append(f'<path d="M{cx + 3} {y - 11} v5 a3 3 0 0 0 3 3 h2 a3 3 0 0 0 3 -3 v-5 M{cx + 9} {y - 3} v6" stroke="{MUTED}" stroke-width="1.5" stroke-linecap="round"/>'
-             f'<text x="{cx + 20}" y="{y}" font-family="{FONT}" font-size="12" font-weight="600" fill="{TEXT}">{r["forkCount"]}</text>')
-    b.append(f'<text x="{W - 20}" y="{y}" text-anchor="end" font-family="{FONT}" font-size="11" fill="{MUTED}">{esc(ago(r["pushedAt"]))}</text>')
-    b.append(f'<rect x="0" y="0" width="60" height="{H}" fill="url(#sh)" opacity="0.5" style="animation:sweep 7s ease-in-out infinite;animation-delay:{(zlib.crc32(name.encode()) % 50) / 10}s"/>')
-    style = SHARED_STYLE
-    sh = grad("sh", [(0, "#ffffff", 0), (0.5, "#ffffff", 0.07), (1, "#ffffff", 0)])
-    return svg(W, H, "".join(b), wash + sh, style, name, desc)
+        b.append(f'<circle cx="{x + 5}" cy="{y - 4}" r="5" fill="{pl.get("color") or "#8b949e"}"/>' + T(x + 16, y, pl["name"], "dim", 12))
+        x += 16 + len(pl["name"]) * 6.6 + 18
+    b.append(icon(ICON_STAR, x, y - 12, "dim", 0.875) + T(x + 20, y, r["stargazerCount"], "dim", 12))
+    x += 20 + len(str(r["stargazerCount"])) * 7 + 16
+    b.append(icon(ICON_FORK, x, y - 12, "dim", 0.875) + T(x + 20, y, r["forkCount"], "dim", 12))
+    b.append(T(W - 20, y, ago(r["pushedAt"]).capitalize(), "dim", 11.5, "end"))
+    return svg(W, H, "".join(b), name, desc)
 
 
 def fetch_bytes(url):
@@ -335,22 +305,16 @@ def fetch_bytes(url):
 
 
 def avatar(d):
-    W = H = 240
-    c = 120
+    S, c, rad = 200, 100, 92
     data, mime = fetch_bytes(d["avatar"]) if d.get("avatar") else (None, None)
-    defs = (grad("ring", [(0, BLUE, None), (0.5, GREEN, None), (1, ORANGE, None)], "0", "0", "1", "1")
-            + f'<clipPath id="cp"><circle cx="{c}" cy="{c}" r="84"/></clipPath>' + GLOW_F)
+    defs = f'<defs><clipPath id="cp"><circle cx="{c}" cy="{c}" r="{rad}"/></clipPath></defs>'
     if data:
-        pic = f'<image href="data:{mime};base64,{base64.b64encode(data).decode()}" x="{c - 84}" y="{c - 84}" width="168" height="168" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp)"/>'
+        pic = (f'<image href="data:{mime};base64,{base64.b64encode(data).decode()}" x="{c - rad}" y="{c - rad}" width="{rad * 2}" height="{rad * 2}" '
+               f'preserveAspectRatio="xMidYMid slice" clip-path="url(#cp)"/>')
     else:
-        pic = (f'<circle cx="{c}" cy="{c}" r="84" fill="{CARD}"/><text x="{c}" y="{c + 18}" text-anchor="middle" font-family="{FONT}" font-size="54" font-weight="800" fill="{TEXT}">BG</text>')
-    b = [f'<circle cx="{c}" cy="{c}" r="108" stroke="{EDGE}" stroke-width="1.5" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="360 {c} {c}" to="0 {c} {c}" dur="30s" repeatCount="indefinite"/></circle>',
-         f'<circle cx="{c}" cy="{c}" r="96" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="190 413" filter="url(#g)"><animateTransform attributeName="transform" type="rotate" from="0 {c} {c}" to="360 {c} {c}" dur="7s" repeatCount="indefinite"/></circle>',
-         f'<circle cx="{c}" cy="{c}" r="96" stroke="url(#ring)" stroke-opacity="0.25" stroke-width="2"/>', pic]
-    return svg(W, H, "".join(b), defs, "", "Profile picture")
-
-
-GLOW_F = '<filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        pic = f'<circle cx="{c}" cy="{c}" r="{rad}" class="panel"/>' + T(c, c + 16, "BG", "ink bb", 48, "middle")
+    ring = f'<circle cx="{c}" cy="{c}" r="{rad + 0.5}" class="ln" stroke-width="1.5"/>'
+    return svg(S, S, defs + pic + ring, "Profile picture")
 
 
 def main():

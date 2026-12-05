@@ -1,7 +1,6 @@
 name: Update profile cards
 
 # Builds every live picture on the profile and publishes it to the "output" branch, where README.md reads it from:
-#   trophy.svg, activity-graph.svg      third party actions, as before
 #   github-contribution-grid-snake*.svg your own snake
 #   stats.svg, languages.svg, streak.svg, avatar.svg, repo-*.svg     scripts/live_cards.py, straight from the GitHub API
 # The branch is replaced on every run, so files from the last good run are copied back in when a step fails. A picture can
@@ -37,26 +36,6 @@ jobs:
       - name: Prepare folder
         run: mkdir -p dist
 
-      - name: Generate trophy SVG
-        uses: Erik-Donath/github-profile-trophy@feature/generate-svg
-        continue-on-error: true
-        with:
-          username: peacemakerbill
-          file: dist/trophy.svg
-          # Requires a classic PAT with the read:user scope, saved as
-          # the TROPHY_TOKEN repo secret. The default GITHUB_TOKEN
-          # doesn't have the scope this action's GraphQL query needs.
-          token: ${{ secrets.TROPHY_TOKEN }}
-
-      - name: Generate activity graph SVG
-        uses: maurodesouza/github-readme-activity-graph-action@v1
-        continue-on-error: true
-        with:
-          username: peacemakerbill
-          options: theme=react-dark&hide_border=true
-          output_path: dist/activity-graph.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
         continue-on-error: true
@@ -85,7 +64,12 @@ jobs:
           if [ -d previous ]; then
             for f in previous/*.svg; do
               [ -e "$f" ] || continue
-              [ -e "dist/$(basename "$f")" ] || { cp "$f" dist/; echo "kept $(basename "$f")"; }
+              n="$(basename "$f")"
+              case "$n" in
+                stats.svg|languages.svg|streak.svg|avatar.svg|repo-*.svg|github-contribution-grid-snake*.svg) ;;
+                *) continue ;;   # pictures the profile no longer uses are dropped
+              esac
+              [ -e "dist/$n" ] || { cp "$f" dist/; echo "kept $n"; }
             done
           fi
           ls -la dist

@@ -1,121 +1,80 @@
-"""Small helpers shared by the SVG builders. Standard library only."""
+"""Shared helpers for the profile pictures. Standard library only.
+
+Design rules, kept deliberately plain:
+  * flat shapes, 1px borders, no gradients, no glow, no blur
+  * neutral greys plus one blue accent, and green only for status and the contribution map
+  * system fonts, so nothing is fetched from outside
+  * one stylesheet that switches to dark colours by itself (prefers-color-scheme), so every picture suits both themes
+  * motion only where it explains something: a request moving through services, cells appearing
+  * nothing starts invisible: every animation begins from a visible state, so a renderer that never advances the clock
+    (link previews, screenshots, some browsers) still shows the full picture
+"""
 from html import escape
 
-FONT = "'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif"
+SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
-# Palette. Dark cards with the brand colours already used on the profile.
-BG0 = "#0b1220"
-BG1 = "#101a31"
-CARD = "#0f172a"
-EDGE = "#1f2c49"
-TEXT = "#e6edf3"
-MUTED = "#8b9bb4"
-BLUE = "#3b9eff"
-BLUE_D = "#0a66c2"
-GREEN = "#2ee59d"
-GREEN_D = "#1da462"
-ORANGE = "#ff6b35"
-PURPLE = "#8b5cf6"
-GOLD = "#f7df1e"
-PINK = "#ff4d8d"
-RED = "#ff5a5f"
+THEME = f"""
+svg{{--bg:#ffffff;--panel:#f6f8fa;--line:#d1d9e0;--ink:#1f2328;--dim:#59636e;--accent:#0969da;--ok:#1a7f37;
+--c0:#eaeef2;--c1:#aceebb;--c2:#4ac26b;--c3:#2da44e;--c4:#116329}}
+@media (prefers-color-scheme:dark){{svg{{--bg:#0d1117;--panel:#151b23;--line:#3d444d;--ink:#f0f6fc;--dim:#9198a1;--accent:#4493f8;--ok:#3fb950;
+--c0:#161b22;--c1:#0e4429;--c2:#006d32;--c3:#26a641;--c4:#39d353}}}}
+.sans{{font-family:{SANS}}} .mono{{font-family:{MONO}}}
+.ink{{fill:var(--ink)}} .dim{{fill:var(--dim)}} .acc{{fill:var(--accent)}} .ok{{fill:var(--ok)}}
+.panel{{fill:var(--panel);stroke:var(--line)}} .card{{fill:none;stroke:var(--line)}} .hit{{fill:none;stroke:var(--accent)}}
+.ln{{stroke:var(--line);fill:none}} .lna{{stroke:var(--accent);fill:none}} .dot{{fill:var(--accent)}}
+.c0{{fill:var(--c0)}} .c1{{fill:var(--c1)}} .c2{{fill:var(--c2)}} .c3{{fill:var(--c3)}} .c4{{fill:var(--c4)}}
+.b{{font-weight:600}} .bb{{font-weight:700}}
+@keyframes flow{{to{{stroke-dashoffset:-16}}}}
+@keyframes rise{{from{{transform:translateY(6px)}}to{{transform:none}}}}
+@keyframes fade{{from{{opacity:.25}}to{{opacity:1}}}}
+.flow{{stroke-dasharray:4 4;animation:flow 1.4s linear infinite}}
+.rise{{animation:rise .6s ease-out backwards}}
+.fade{{animation:fade .5s ease-out backwards}}
+@media (prefers-reduced-motion:reduce){{.flow,.rise,.fade{{animation:none}}}}
+"""
 
 
 def esc(s):
     return escape(str(s), quote=True)
 
 
-def svg(width, height, body, defs="", style="", title=None, desc=None):
-    t = f"<title>{esc(title)}</title>" if title else ""
+def svg(width, height, body, title, desc="", extra_style=""):
     d = f"<desc>{esc(desc)}</desc>" if desc else ""
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" fill="none">{t}{d}'
-        f"<defs>{defs}</defs>"
-        f"<style>{style}</style>"
-        f"{body}</svg>\n"
-    )
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+            f'role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>{d}<style>{THEME}{extra_style}</style>{body}</svg>\n')
 
 
-def _stops(stops):
-    out = []
-    for o, c, op in stops:
-        extra = "" if op is None else ' stop-opacity="%s"' % op
-        out.append('<stop offset="%s" stop-color="%s"%s/>' % (o, c, extra))
-    return "".join(out)
+def T(x, y, s, cls="ink", size=14, anchor="start", mono=False, extra=""):
+    """One line of text. cls is a space separated list of the classes above."""
+    fam = "mono" if mono else "sans"
+    return (f'<text x="{x}" y="{y}" class="{fam} {cls}" font-size="{size}" '
+            f'{"" if anchor == "start" else f"text-anchor={chr(34)}{anchor}{chr(34)} "}{extra}>{esc(s)}</text>')
 
 
-def grad(id_, stops, x1="0", y1="0", x2="1", y2="0"):
-    return f'<linearGradient id="{id_}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{_stops(stops)}</linearGradient>'
+def rect(x, y, w, h, cls="card", r=6, extra=""):
+    # +0.5 keeps a 1px border on whole pixels, which is what makes thin lines look crisp
+    x, y, w, h = float(x), float(y), float(w), float(h)
+    return f'<rect x="{x + 0.5:g}" y="{y + 0.5:g}" width="{w - 1:g}" height="{h - 1:g}" rx="{r}" class="{cls}" {extra}/>'
 
 
-def radial(id_, stops, cx="0.5", cy="0.5", r="0.5"):
-    return f'<radialGradient id="{id_}" cx="{cx}" cy="{cy}" r="{r}">{_stops(stops)}</radialGradient>'
-
-
-def text(x, y, content, size=16, fill=TEXT, weight=400, anchor="start", family=FONT, extra=""):
-    return (
-        f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}" '
-        f'fill="{fill}" text-anchor="{anchor}" {extra}>{esc(content)}</text>'
-    )
-
-
-def mono_width(s, size):
-    return round(len(s) * size * 0.6, 1)
-
-
-def pill(x, y, label, color, size=13, pad=12, h=28, fg=None, opacity=0.16):
-    w = round(len(label) * size * 0.58 + pad * 2, 1)
-    fg = fg or color
-    return (
-        f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h/2}" fill="{color}" fill-opacity="{opacity}" '
-        f'stroke="{color}" stroke-opacity="0.55"/>'
-        f'<text x="{x + w/2}" y="{y + h/2 + size*0.35}" font-family="{FONT}" font-size="{size}" font-weight="600" '
-        f'fill="{fg}" text-anchor="middle">{esc(label)}</text></g>'
-    ), w
-
-
-def typing_lines(x, y, lines, size, color, cycle=None, type_frac=0.42, hold_frac=0.40, cursor=True):
-    """Types each line in turn, holds it, erases it, and loops. Pure SMIL, no scripts."""
-    n = len(lines)
-    cycle = cycle or n * 4.2
-    out, clips = [], []
-    for i, line in enumerate(lines):
-        w = mono_width(line, size)
-        a = i / n
-        seg = 1 / n
-        t0, t1, t2, t3 = a, a + seg * type_frac, a + seg * (type_frac + hold_frac), a + seg
-        kt, vals = [], []
-
-        def add(k, v):
-            kt.append(f"{k:.4f}")
-            vals.append(f"{v}")
-
-        if t0 > 0:
-            add(0, 0)
-        add(t0, 0)
-        add(t1, w)
-        add(t2, w)
-        add(t3, 0)
-        if t3 < 1:
-            add(1, 0)
-        kts, vs = ";".join(kt), ";".join(vals)
-        cid = f"tl{i}"
-        clips.append(
-            f'<clipPath id="{cid}"><rect x="{x}" y="{y - size - 4}" height="{size * 1.8}" width="0">'
-            f'<animate attributeName="width" dur="{cycle}s" repeatCount="indefinite" keyTimes="{kts}" values="{vs}"/></rect></clipPath>'
-        )
-        out.append(
-            f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="{size}" font-weight="600" fill="{color}" '
-            f'textLength="{w}" lengthAdjust="spacingAndGlyphs" clip-path="url(#{cid})">{esc(line)}</text>'
-        )
-        if cursor:
-            cx_vals = ";".join(f"{x + float(v):.1f}" for v in vals)
-            out.append(
-                f'<rect x="{x}" y="{y - size}" width="2.5" height="{size * 1.25}" rx="1" fill="{color}">'
-                f'<animate attributeName="x" dur="{cycle}s" repeatCount="indefinite" keyTimes="{kts}" values="{cx_vals}"/>'
-                f'<animate attributeName="opacity" dur="{cycle}s" repeatCount="indefinite" keyTimes="{kts}" '
-                f'values="{";".join("1" if float(v) > 0 else "0" for v in vals)}"/></rect>'
-            )
-    return "".join(clips), "".join(out)
+def wrap(s, width=62, lines=3):
+    """Greedy word wrap with an ellipsis when the text does not fit. width is characters per line."""
+    words, out, line = (s or "").split(), [], ""
+    for w in words:
+        if len(line) + len(w) + (1 if line else 0) > width:
+            out.append(line)
+            line = w
+            if len(out) == lines:
+                break
+        else:
+            line = f"{line} {w}".strip()
+    if len(out) < lines and line:
+        out.append(line)
+    full = " ".join(words)
+    if len(out) == lines and len(" ".join(out)) < len(full):
+        cut = out[-1][: width - 3]
+        if " " in cut and not out[-1][len(cut) - 0:len(cut) + 1] in (" ", ""):
+            cut = cut[: cut.rindex(" ")]
+        out[-1] = cut.rstrip(" ,.;:") + "..."
+    return out
