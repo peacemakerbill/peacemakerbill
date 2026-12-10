@@ -1,5 +1,11 @@
 <img src="assets/header.svg" alt="Bill Graham Peacemaker, backend and API Support Engineer at Safaricom. A request crossing client, API gateway, auth, wallet and M-Pesa Daraja." width="100%"/>
 
+<p align="center">
+<a href="#about">About</a>  ·  <a href="#experience">Experience</a>  ·  <a href="#projects">Projects</a>  ·  <a href="#stack">Stack</a>  ·  <a href="#github-activity">Activity</a>  ·  <a href="#contact">Contact</a>
+</p>
+
+<img src="assets/ticker.svg" alt="Technologies I work with: Java, Spring Boot, Flutter, Dart, Riverpod, Node.js, TypeScript, Python, MongoDB, Redis, RabbitMQ, M-Pesa Daraja, Stripe, PayPal, Docker, Oracle Cloud, Google Cloud, Claude and more." width="100%"/>
+
 [Email](mailto:grahambill011@gmail.com)  ·  [GitHub](https://github.com/peacemakerbill)  ·  Nairobi, Kenya
 
 <!--
@@ -30,24 +36,42 @@ Outside work I build complete platforms in the open: **Garbigo**, a smart waste 
 </tr>
 </table>
 
-Currently:
+<img src="assets/highlights.svg" alt="More than 5 years building and supporting production systems. 18 repositories on this page. 5 payment rails in one wallet. 2 cloud certifications." width="100%"/>
 
-- Building **Garbigo**: six repositories covering waste collection, payments and chat between clients and collectors.
-- Growing **Premisave**: nine repositories, from tenant rent to an AI agent that acts only with approval.
-- Supporting production APIs at **Safaricom**.
+<img src="assets/now.svg" alt="Now: building Garbigo, growing Premisave and supporting production APIs at Safaricom." width="100%"/>
+
+<img src="assets/divider.svg" width="100%" alt="" aria-hidden="true"/>
 
 ## Experience
 
 **API Support Engineer, Safaricom PLC**
 
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+
+**Production support and reliability**
+
 - First line of support for production API integrations, serving enterprise and developer partners across Safaricom's ecosystem.
 - High-availability REST and SOAP integrations for mission-critical telecom and fintech operations.
-- Fullstack solutions across backend services, APIs and the dashboards internal teams use.
 - Root cause analysis and optimisation work that reduced incident recurrence.
 - Impact assessments and release testing for enterprise software rollouts on Oracle ERP.
+
+</td>
+<td width="50%" valign="top">
+
+**Engineering**
+
+- Fullstack solutions across backend services, APIs and the dashboards internal teams use.
 - Scalable backend architectures with Node.js and microservices patterns.
 - Mobile-first enterprise applications in Flutter and Dart.
 - Secure IoT and surveillance system integrations for enterprise clients.
+
+</td>
+</tr>
+</table>
+
+<img src="assets/divider.svg" width="100%" alt="" aria-hidden="true"/>
 
 ## Projects
 
@@ -123,9 +147,13 @@ Customers chat in English or Swahili by text, voice note, photo or shared locati
 </tr>
 </table>
 
+<img src="assets/divider.svg" width="100%" alt="" aria-hidden="true"/>
+
 ## Stack
 
 <img src="assets/stack.svg" alt="Tech stack. Languages: Java, Dart, TypeScript, JavaScript, Python, SQL. Backend: Spring Boot, Spring Security, Node.js, REST, SOAP, GraphQL, Feign. Mobile and web: Flutter, Riverpod, go_router. Data and messaging: MongoDB, Redis, RabbitMQ, Oracle Database. Payments and telecom: M-Pesa Daraja, Stripe, PayPal, Flutterwave, NOWPayments, SMS gateways. Cloud and tooling: Oracle Cloud, Google Cloud, Docker, GitHub Actions, Postman, Linux. AI: Claude, DeepSeek, OpenAI." width="100%"/>
+
+<img src="assets/divider.svg" width="100%" alt="" aria-hidden="true"/>
 
 ## Credentials
 
@@ -156,6 +184,8 @@ Customers chat in English or Swahili by text, voice note, photo or shared locati
 - **Approval before action.** Anything that moves money or changes data shows what it will do and waits for a yes.
 - **Readable history.** Conventional commits and clean branches keep releases and rollbacks uneventful.
 
+<img src="assets/divider.svg" width="100%" alt="" aria-hidden="true"/>
+
 ## GitHub activity
 
 <table width="100%">
@@ -174,6 +204,8 @@ Customers chat in English or Swahili by text, voice note, photo or shared locati
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/github-contribution-grid-snake.svg"/>
   <img alt="Contribution graph" src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/github-contribution-grid-snake.svg" width="100%"/>
 </picture>
+
+<img src="assets/divider.svg" width="100%" alt="" aria-hidden="true"/>
 
 ## Contact
 

@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from svgkit import T, rect, svg  # noqa
+import hero_assets  # noqa
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets")
 W = 880
@@ -22,45 +23,6 @@ def keyed(times, values):
     return f'keyTimes="{";".join(f"{t:.3f}" for t in times)}" values="{";".join(str(v) for v in values)}"'
 
 
-# ---------------------------------------------------------------------------------------------------- header
-def header():
-    H = 250
-    nodes = ["Client", "API gateway", "Auth", "Wallet", "M-Pesa Daraja"]
-    edges = ["request", "verify", "debit", "STK push"]
-    nw, gap = 112, (W - 5 * 112) / 4
-    cy = 196
-    xs = [i * (nw + gap) for i in range(5)]
-    dur = 9
-    stop = 0.78                      # the packet reaches the last node at 78% of the cycle, then everything rests and resets
-    arrive = [stop * i / 4 for i in range(5)]
-    b = [T(0, 58, "Bill Graham Peacemaker", "ink bb", 44),
-         T(0, 92, "Backend and API Support Engineer at Safaricom PLC", "dim", 19),
-         T(0, 122, "Nairobi, Kenya  ·  Java 21, Spring Boot, Flutter  ·  M-Pesa Daraja, payments and telecom APIs", "dim", 13, mono=True)]
-    # the trace: one request crossing five services
-    b.append(f'<line x1="{xs[0] + nw}" y1="{cy}" x2="{xs[4]}" y2="{cy}" class="ln"/>')
-    for i, label in enumerate(edges):
-        mid = xs[i] + nw + gap / 2
-        b.append(T(f"{mid:.1f}", cy - 10, label, "dim", 10.5, "middle", True))
-    for i, name in enumerate(nodes):
-        b.append(f'<g>{rect(f"{xs[i]:.1f}", cy - 20, nw, 40, "panel")}'
-                 + T(f"{xs[i] + nw / 2:.1f}", cy + 4, name, "ink b", 12.5, "middle")
-                 + "</g>")
-        t0 = arrive[i]
-        times = [0, max(t0 - 0.001, 0.0005), t0 + 0.03, 0.93, 1] if i else [0, 0.03, 0.93, 1]
-        vals = [0, 0, 1, 1, 0] if i else [1, 1, 1, 0]
-        b.append(f'<g>{rect(f"{xs[i]:.1f}", cy - 20, nw, 40, "hit")}<animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" '
-                 f'{keyed(times, vals)}/></g>')
-    x0, x1 = xs[0] + nw / 2, xs[4] + nw / 2
-    b.append(f'<circle r="4" cy="{cy}" class="dot"><animateMotion dur="{dur}s" repeatCount="indefinite" path="M{x0:.1f} 0 H{x1:.1f}" '
-             f'keyPoints="0;1;1" keyTimes="0;{stop};1" calcMode="linear"/>'
-             f'<animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" {keyed([0, 0.02, stop, stop + 0.02, 1], [0, 1, 1, 0, 0])}/></circle>')
-    b.append(f'<text x="{xs[4] + nw / 2:.1f}" y="{cy + 40}" text-anchor="middle" class="mono ok b" font-size="11" opacity="0">202 Accepted'
-             f'<animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" {keyed([0, stop, stop + 0.03, 0.93, 1], [0, 0, 1, 1, 0])}/></text>')
-    body = "".join(b)
-    return svg(W, H, f'<g transform="translate(0 4)">{body}</g>', "Bill Graham Peacemaker, backend and API Support Engineer at Safaricom",
-               "A request crossing client, API gateway, auth, wallet and M-Pesa Daraja")
-
-
 # ------------------------------------------------------------------------------------------------ architectures
 def svc(x, y, w, h, name, lines, port=None, accent=False):
     out = [rect(x, y, w, h, "hit" if accent else "card"), T(x + 14, y + 27, name, "ink b", 14)]
@@ -69,6 +31,13 @@ def svc(x, y, w, h, name, lines, port=None, accent=False):
     if port:
         out.append(T(x + 14, y + h - 13, port, "dim", 11.5, mono=True))
     return "".join(out)
+
+
+def packet(path, dur, begin=0):
+    """A small dot that travels along a link, so the diagram shows traffic. It is hidden until it starts, so a renderer that
+    never animates shows only the diagram."""
+    return (f'<circle r="3.2" class="dot" opacity="0"><animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" path="{path}"/>'
+            f'<animate attributeName="opacity" dur="{dur}s" begin="{begin}s" repeatCount="indefinite" keyTimes="0;0.12;0.88;1" values="0;1;1;0"/></circle>')
 
 
 def vline(x, y1, y2, delay=0):
@@ -85,6 +54,7 @@ def garbigo():
          T(W - 20, top + 37, "Clients  ·  Collectors  ·  Operations  ·  Finance  ·  Support  ·  Admin", "dim", 12.5, "end")]
     for i, c in enumerate(cx):
         b.append(vline(c, top + 60, row, i * 0.3))
+        b.append(packet(f"M{c} {top + 60} V{row}", 2.4, i * 0.45))
     items = [("Auth", ["Accounts, JWT, roles,", "collector applications"], ":8080"),
              ("Collection", ["Pickups, septic, routes,", "assignment, ratings"], ":8081"),
              ("Messenger", ["Chats, calls and", "live location"], ":8082"),
@@ -98,6 +68,7 @@ def garbigo():
     # collector payout: collection to wallet
     y0, ylow = row + rh, row + rh + 30
     b.append(f'<path d="M{cx[1]} {y0} V{ylow - 12} Q{cx[1]} {ylow} {cx[1] + 12} {ylow} H{cx[3] - 12} Q{cx[3]} {ylow} {cx[3]} {ylow - 12} V{y0}" class="lna flow"/>')
+    b.append(packet(f"M{cx[1]} {y0} V{ylow - 12} Q{cx[1]} {ylow} {cx[1] + 12} {ylow} H{cx[3] - 12} Q{cx[3]} {ylow} {cx[3]} {ylow - 12} V{y0}", 3.6, 0.6))
     b.append(T((cx[1] + cx[3]) / 2, ylow + 20, "collector payout, taken from the client's wallet", "dim", 11.5, "middle"))
     d = ylow + 40
     b.append(rect(0, d, W, 48, "panel"))
@@ -121,6 +92,7 @@ def premisave():
          T(W - 20, top + 34, "Clients  ·  Home owners  ·  Staff  ·  Administrators", "dim", 12.5, "end")]
     for i, c in enumerate(cx):
         b.append(vline(f"{c:.1f}", top + 56, r1, i * 0.3))
+        b.append(packet(f"M{c:.1f} {top + 56} V{r1}", 2.2, i * 0.5))
     row1 = [("Auth", ["Accounts, JWT, profiles,", "social features"]),
             ("Wallet", ["One USD wallet, five rails,", "ledger and conversion"]),
             ("Listing", ["Listings, bookings,", "promotions and ads"]),
@@ -203,7 +175,11 @@ def stack():
 
 
 def main():
-    write("header.svg", header())
+    write("header.svg", hero_assets.header())
+    write("ticker.svg", hero_assets.ticker())
+    write("highlights.svg", hero_assets.highlights())
+    write("now.svg", hero_assets.now())
+    write("divider.svg", hero_assets.divider())
     write("garbigo-architecture.svg", garbigo())
     write("premisave-architecture.svg", premisave())
     write("agentx-flow.svg", agentx())
