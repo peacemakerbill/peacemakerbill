@@ -3,7 +3,7 @@
 Design rules, kept deliberately plain:
   * flat shapes, 1px borders, no gradients, no glow, no blur
   * neutral greys plus one blue accent, and green only for status and the contribution map
-  * system fonts, so nothing is fetched from outside
+  * fonts are embedded as small data subsets (fontdata.py) and fall back to system fonts, so nothing is fetched from outside
   * one stylesheet that switches to dark colours by itself (prefers-color-scheme), so every picture suits both themes
   * motion only where it explains something: a request moving through services, cells appearing
   * nothing starts invisible: every animation begins from a visible state, so a renderer that never advances the clock
@@ -11,15 +11,15 @@ Design rules, kept deliberately plain:
 """
 from html import escape
 
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+SANS = "'Inter G', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+MONO = "'JetBrains Mono G', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
 THEME = f"""
 svg{{--bg:#ffffff;--panel:#f6f8fa;--line:#d1d9e0;--ink:#1f2328;--dim:#59636e;--accent:#0969da;--ok:#1a7f37;
 --c0:#eaeef2;--c1:#aceebb;--c2:#4ac26b;--c3:#2da44e;--c4:#116329}}
 @media (prefers-color-scheme:dark){{svg{{--bg:#0d1117;--panel:#151b23;--line:#3d444d;--ink:#f0f6fc;--dim:#9198a1;--accent:#4493f8;--ok:#3fb950;
 --c0:#161b22;--c1:#0e4429;--c2:#006d32;--c3:#26a641;--c4:#39d353}}}}
-.sans{{font-family:{SANS}}} .mono{{font-family:{MONO}}}
+.sans{{font-family:{SANS}}} .mono{{font-family:{MONO}}} .disp{{font-family:'Space Grotesk G',{SANS}}}
 .ink{{fill:var(--ink)}} .dim{{fill:var(--dim)}} .acc{{fill:var(--accent)}} .ok{{fill:var(--ok)}}
 .panel{{fill:var(--panel);stroke:var(--line)}} .card{{fill:none;stroke:var(--line)}} .hit{{fill:none;stroke:var(--accent)}}
 .ln{{stroke:var(--line);fill:none}} .lna{{stroke:var(--accent);fill:none}} .dot{{fill:var(--accent)}}
@@ -39,8 +39,18 @@ def esc(s):
     return escape(str(s), quote=True)
 
 
-def svg(width, height, body, title, desc="", extra_style=""):
+def font_css(*keys):
+    """@font-face rules for the named faces in fontdata.FACES, with the font data inline."""
+    if not keys:
+        return ""
+    from fontdata import FACES
+    return "".join(f"@font-face{{font-family:'{FACES[k][0]}';font-weight:{FACES[k][1]};font-style:normal;"
+                   f"src:url(data:font/woff2;base64,{FACES[k][2]}) format('woff2')}}" for k in keys)
+
+
+def svg(width, height, body, title, desc="", extra_style="", fonts=()):
     d = f"<desc>{esc(desc)}</desc>" if desc else ""
+    extra_style = font_css(*fonts) + extra_style
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
             f'role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>{d}<style>{THEME}{extra_style}</style>{body}</svg>\n')
 

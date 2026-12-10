@@ -78,7 +78,7 @@ def garbigo():
     b.append(T(W - 20, d + 29, "JWT issued by Auth, trusted by every service", "dim", 12.5, "end"))
     H = d + 48 + 8
     return svg(W, H, "".join(b), "Garbigo architecture",
-               "The Flutter app talks to the auth, collection, messenger, wallet and C2B Hakikisha services, which use MongoDB, Redis and RabbitMQ.")
+               "The Flutter app talks to the auth, collection, messenger, wallet and C2B Hakikisha services, which use MongoDB, Redis and RabbitMQ.", fonts=("in400", "in600", "jb400"))
 
 
 def premisave():
@@ -113,7 +113,7 @@ def premisave():
                'style="paint-order:stroke;stroke:var(--bg);stroke-width:6px"'))
     H = r2 + rh + 8
     return svg(W, H, "".join(b), "Premisave architecture",
-               "The Flutter app and eight Spring Boot services: auth, wallet, listing, property management, messenger, developer, C2B Hakikisha and the AI service.")
+               "The Flutter app and eight Spring Boot services: auth, wallet, listing, property management, messenger, developer, C2B Hakikisha and the AI service.", fonts=("in400", "in600", "jb400"))
 
 
 # --------------------------------------------------------------------------------------------- agent flow
@@ -145,7 +145,7 @@ def agentx():
              f'<animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" {keyed([0, 0.02, stop, stop + 0.02, 1], [0, 1, 1, 0, 0])}/></circle>')
     # the number inside a lit circle must stay readable on the accent fill
     body = "".join(b)
-    return svg(W, H, body, "Daraja Agent-X flow", "Chat, prepare, approve on your phone, then pay inside M-Pesa.")
+    return svg(W, H, body, "Daraja Agent-X flow", "Chat, prepare, approve on your phone, then pay inside M-Pesa.", fonts=("in400", "in600", "jb400"))
 
 
 # ----------------------------------------------------------------------------------------------------- stack
@@ -171,7 +171,7 @@ def stack():
                  + f'<text x="210" y="{y + 24}" class="sans" font-size="14">{spans}</text></g>')
     H = len(rows) * rh + 1
     b.append(f'<line x1="0" y1="{H - 0.5}" x2="{W}" y2="{H - 0.5}" class="ln"/>')
-    return svg(W, H, "".join(b), "Tech stack", "; ".join(f"{l.title()}: {i}" for l, i in rows))
+    return svg(W, H, "".join(b), "Tech stack", "; ".join(f"{l.title()}: {i}" for l, i in rows), fonts=("in400", "in600", "jb400"))
 
 
 def main():
@@ -179,6 +179,7 @@ def main():
     write("ticker.svg", hero_assets.ticker())
     write("highlights.svg", hero_assets.highlights())
     write("now.svg", hero_assets.now())
+    write("payments.svg", hero_assets.payments())
     write("divider.svg", hero_assets.divider())
     write("garbigo-architecture.svg", garbigo())
     write("premisave-architecture.svg", premisave())

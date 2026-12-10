@@ -100,6 +100,8 @@ Clients book garbage pickups and septic services and follow the truck on a map. 
 
 One Flutter app for clients, home owners, staff and administrators, and eight backend services behind it. The wallet gives every user one USD wallet across five payment rails and also powers a merchant API through the developer service. Listings handle bookings and promotions, property management handles leases, rent and inspections, and the messenger delivers chat and calls over Redis pub/sub.
 
+<img src="assets/payments.svg" alt="One wallet, five payment rails: M-Pesa STK push, Stripe cards, PayPal, Flutterwave and NOWPayments crypto flow into one USD wallet, which pays for pickups, collector payouts and rent." width="100%"/>
+
 <img src="assets/premisave-architecture.svg" alt="Premisave architecture: the Flutter app and eight Spring Boot services, with the AI service highlighted" width="100%"/>
 
 <table width="100%">
@@ -153,6 +155,48 @@ Customers chat in English or Swahili by text, voice note, photo or shared locati
 
 <img src="assets/stack.svg" alt="Tech stack. Languages: Java, Dart, TypeScript, JavaScript, Python, SQL. Backend: Spring Boot, Spring Security, Node.js, REST, SOAP, GraphQL, Feign. Mobile and web: Flutter, Riverpod, go_router. Data and messaging: MongoDB, Redis, RabbitMQ, Oracle Database. Payments and telecom: M-Pesa Daraja, Stripe, PayPal, Flutterwave, NOWPayments, SMS gateways. Cloud and tooling: Oracle Cloud, Google Cloud, Docker, GitHub Actions, Postman, Linux. AI: Claude, DeepSeek, OpenAI." width="100%"/>
 
+<p><b>Languages and apps</b><br/>
+<img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&amp;logo=openjdk&amp;logoColor=white" alt="Java" height="28"/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&amp;logo=dart&amp;logoColor=white" alt="Dart" height="28"/>
+<img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&amp;logo=flutter&amp;logoColor=white" alt="Flutter" height="28"/>
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" height="28"/>
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" alt="JavaScript" height="28"/>
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" height="28"/></p>
+
+<p><b>Backend and APIs</b><br/>
+<img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&amp;logo=springboot&amp;logoColor=white" alt="Spring Boot" height="28"/>
+<img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&amp;logo=springsecurity&amp;logoColor=white" alt="Spring Security" height="28"/>
+<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js" height="28"/>
+<img src="https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&amp;logo=graphql&amp;logoColor=white" alt="GraphQL" height="28"/>
+<img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&amp;logo=jsonwebtokens&amp;logoColor=white" alt="JWT" height="28"/>
+<img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&amp;logo=postman&amp;logoColor=white" alt="Postman" height="28"/></p>
+
+<p><b>Data and messaging</b><br/>
+<img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&amp;logo=mongodb&amp;logoColor=white" alt="MongoDB" height="28"/>
+<img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&amp;logo=redis&amp;logoColor=white" alt="Redis" height="28"/>
+<img src="https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&amp;logo=rabbitmq&amp;logoColor=white" alt="RabbitMQ" height="28"/>
+<img src="https://img.shields.io/badge/Oracle_Database-30363d?style=for-the-badge" alt="Oracle Database" height="28"/></p>
+
+<p><b>Payments and telecom</b><br/>
+<img src="https://img.shields.io/badge/M--Pesa_Daraja-30363d?style=for-the-badge" alt="M-Pesa Daraja" height="28"/>
+<img src="https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&amp;logo=stripe&amp;logoColor=white" alt="Stripe" height="28"/>
+<img src="https://img.shields.io/badge/PayPal-003087?style=for-the-badge&amp;logo=paypal&amp;logoColor=white" alt="PayPal" height="28"/>
+<img src="https://img.shields.io/badge/Flutterwave-30363d?style=for-the-badge" alt="Flutterwave" height="28"/>
+<img src="https://img.shields.io/badge/NOWPayments-30363d?style=for-the-badge" alt="NOWPayments" height="28"/></p>
+
+<p><b>Cloud and tooling</b><br/>
+<img src="https://img.shields.io/badge/Oracle_Cloud-30363d?style=for-the-badge" alt="Oracle Cloud" height="28"/>
+<img src="https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&amp;logo=googlecloud&amp;logoColor=white" alt="Google Cloud" height="28"/>
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker" height="28"/>
+<img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions" height="28"/>
+<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Git" height="28"/>
+<img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&amp;logo=linux&amp;logoColor=black" alt="Linux" height="28"/></p>
+
+<p><b>AI</b><br/>
+<img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&amp;logo=claude&amp;logoColor=white" alt="Claude" height="28"/>
+<img src="https://img.shields.io/badge/DeepSeek-4D6BFE?style=for-the-badge&amp;logo=deepseek&amp;logoColor=white" alt="DeepSeek" height="28"/>
+<img src="https://img.shields.io/badge/OpenAI-30363d?style=for-the-badge" alt="OpenAI" height="28"/></p>
+
 <img src="assets/divider.svg" width="100%" alt="" aria-hidden="true"/>
 
 ## Credentials
@@ -198,7 +242,8 @@ Customers chat in English or Swahili by text, voice note, photo or shared locati
 <img src="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/streak.svg" alt="Contributions over the last 40 weeks, with current and longest streak" width="100%"/>
 
 <!-- stats, languages, streak, avatar, repository cards and the snake are generated by .github/workflows/profile-cards.yml
-     and committed to the "output" branch, so the README never depends on a third party image host. -->
+     and committed to the "output" branch. The only third party images are the logo badges in Stack and Contact, from shields.io
+     (generated by scripts/readme_badges.py). -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/github-contribution-grid-snake-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/peacemakerbill/peacemakerbill/output/github-contribution-grid-snake.svg"/>
@@ -211,8 +256,13 @@ Customers chat in English or Swahili by text, voice note, photo or shared locati
 
 I am open to new opportunities: senior engineering roles, enterprise consulting and technical partnerships in fintech, telecom or cloud-heavy environments.
 
-- Email: [grahambill011@gmail.com](mailto:grahambill011@gmail.com)
-- GitHub: [@peacemakerbill](https://github.com/peacemakerbill)
+<p>
+<a href="mailto:grahambill011@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email" height="28"/></a>
+<a href="https://github.com/peacemakerbill"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub" height="28"/></a>
+<a href="https://www.paypal.com/donate/?business=grahambill011@gmail.com&amp;currency_code=USD"><img src="https://img.shields.io/badge/PayPal-003087?style=for-the-badge&amp;logo=paypal&amp;logoColor=white" alt="PayPal" height="28"/></a>
+</p>
+
+Email: [grahambill011@gmail.com](mailto:grahambill011@gmail.com)  ·  GitHub: [@peacemakerbill](https://github.com/peacemakerbill)
 
 ## Support
 
