@@ -70,7 +70,12 @@ def garbigo():
     b.append(f'<path d="M{cx[1]} {y0} V{ylow - 12} Q{cx[1]} {ylow} {cx[1] + 12} {ylow} H{cx[3] - 12} Q{cx[3]} {ylow} {cx[3]} {ylow - 12} V{y0}" class="lna flow"/>')
     b.append(packet(f"M{cx[1]} {y0} V{ylow - 12} Q{cx[1]} {ylow} {cx[1] + 12} {ylow} H{cx[3] - 12} Q{cx[3]} {ylow} {cx[3]} {ylow - 12} V{y0}", 3.6, 0.6))
     b.append(T((cx[1] + cx[3]) / 2, ylow + 20, "collector payout, taken from the client's wallet", "dim", 11.5, "middle"))
-    d = ylow + 40
+    ya = ylow + 40
+    b.append(rect(0, ya, W, 66, "hit"))
+    b.append(T(20, ya + 26, "AI service", "ink b", 14) + T(106, ya + 26, ":8085", "dim", 11.5, mono=True))
+    b.append(T(W - 20, ya + 26, "Claude, OpenAI, DeepSeek or Grok, switched by an administrator", "dim", 12, "end"))
+    b.append(T(20, ya + 48, "The assistant in every role's menu. It calls the services above with the person's own token and asks before it changes anything.", "dim", 12))
+    d = ya + 66 + 20
     b.append(rect(0, d, W, 48, "panel"))
     b.append(T(20, d + 29, "DATA", "dim", 11, mono=True))
     b.append(T(74, d + 29, "MongoDB", "ink b", 13) + T(150, d + 29, "·", "dim", 13) + T(166, d + 29, "Redis", "ink b", 13)
@@ -78,7 +83,7 @@ def garbigo():
     b.append(T(W - 20, d + 29, "JWT issued by Auth, trusted by every service", "dim", 12.5, "end"))
     H = d + 48 + 8
     return svg(W, H, "".join(b), "Garbigo architecture",
-               "The Flutter app talks to the auth, collection, messenger, wallet and C2B Hakikisha services, which use MongoDB, Redis and RabbitMQ.", fonts=("in400", "in600", "jb400"))
+               "The Flutter app talks to the auth, collection, messenger, wallet and C2B Hakikisha services and to the AI service, which use MongoDB, Redis and RabbitMQ.", fonts=("in400", "in600", "jb400"))
 
 
 def premisave():
@@ -156,7 +161,7 @@ def stack():
             ("DATA AND MESSAGING", "MongoDB, Redis, RabbitMQ, Oracle Database"),
             ("PAYMENTS AND TELECOM", "M-Pesa Daraja, Stripe, PayPal, Flutterwave, NOWPayments, SMS gateways"),
             ("CLOUD AND TOOLING", "Oracle Cloud, Google Cloud, Docker, GitHub Actions, Postman, Linux"),
-            ("AI", "Claude tool use, DeepSeek, OpenAI")]
+            ("AI", "Claude tool use, OpenAI, DeepSeek, Grok")]
     rh = 38
     b = []
     for i, (label, items) in enumerate(rows):

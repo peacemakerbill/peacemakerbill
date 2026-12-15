@@ -139,14 +139,14 @@ def header():
 # ---------------------------------------------------------------------------------------------------- ticker
 CHIPS_A = ["Java", "Spring Boot", "Spring Security", "Feign", "Node.js", "TypeScript", "Flutter", "Dart", "Riverpod", "Python", "SQL"]
 CHIPS_B = ["MongoDB", "Redis", "RabbitMQ", "Oracle Database", "M-Pesa Daraja", "Stripe", "PayPal", "Flutterwave", "NOWPayments",
-           "Docker", "GitHub Actions", "Oracle Cloud", "Google Cloud", "Claude", "DeepSeek", "OpenAI"]
+           "Docker", "GitHub Actions", "Oracle Cloud", "Google Cloud", "Claude", "OpenAI", "DeepSeek", "Grok"]
 
 
 CHIP_ICON = {"Java": "code", "Spring Boot": "bolt", "Spring Security": "shield", "Feign": "route", "Node.js": "server", "TypeScript": "code",
              "Flutter": "phone", "Dart": "code", "Riverpod": "layers", "Python": "code", "SQL": "database", "MongoDB": "database",
              "Redis": "bolt", "RabbitMQ": "layers", "Oracle Database": "database", "M-Pesa Daraja": "phone", "Stripe": "card",
              "PayPal": "wallet", "Flutterwave": "globe", "NOWPayments": "coin", "Docker": "box", "GitHub Actions": "pulse",
-             "Oracle Cloud": "cloud", "Google Cloud": "cloud", "Claude": "bot", "DeepSeek": "bot", "OpenAI": "bot"}
+             "Oracle Cloud": "cloud", "Google Cloud": "cloud", "Claude": "bot", "OpenAI": "bot", "DeepSeek": "bot", "Grok": "bot"}
 
 
 def _row(chips, y, name):
@@ -195,7 +195,7 @@ def roll(x, y, digit, size, delay, ident):
 
 def highlights():
     tiles = [("5", "+", "years", "building and supporting production systems", "calendar"),
-             ("18", "", "repositories", "on this page, from services to apps", "box"),
+             ("19", "", "repositories", "on this page, from services to apps", "box"),
              ("5", "", "payment rails", "in one wallet, from M-Pesa and cards to crypto", "coin"),
              ("2", "", "cloud certifications", "Oracle Cloud Infrastructure and Google Cloud", "award")]
     gap = 14
@@ -228,13 +228,13 @@ def highlights():
             b.append(T(f"{x + 20:.1f}", 14 + round(size * 1.18) + 40 + k * 15, ln, "dim", 11.5))
         b.append("</g>")
     return svg(W, H + 8, '<g transform="translate(0 4)">' + "".join(b) + "</g>", "Highlights",
-               "More than 5 years building and supporting production systems; 18 repositories on this page; 5 payment rails in one wallet; 2 cloud certifications.",
+               "More than 5 years building and supporting production systems; 19 repositories on this page; 5 payment rails in one wallet; 2 cloud certifications.",
                IC_CSS + CALM, fonts=("sg700", "in400"))
 
 
 # ---------------------------------------------------------------------------------------------------- now
 def now():
-    items = [("Building Garbigo", "Six repositories: waste collection,", "payments and chat for clients and collectors.", "trash"),
+    items = [("Building Garbigo", "Seven repositories: waste collection,", "payments, chat and an AI assistant.", "trash"),
              ("Growing Premisave", "Nine repositories, from tenant rent", "to an AI agent that waits for approval.", "home"),
              ("Supporting production APIs", "First line of support for partner", "integrations at Safaricom PLC.", "headset")]
     gap = 14

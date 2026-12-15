@@ -28,6 +28,7 @@ API = "https://api.github.com/graphql"
 CARDS = {
     "garbigo_auth-service": "garbigo", "garbigo-collection-service": "garbigo", "garbigo-messenger-service": "garbigo",
     "garbigo-wallet-service": "garbigo", "garbigo-c2b-hakiksha-service_m-pesa": "garbigo", "garbigo_flutter_frontend": "garbigo",
+    "garbigo-ai-service": "garbigo",
     "premisave_auth_service": "premisave", "premisave-wallet-service": "premisave", "premisave-listing-service": "premisave",
     "premisave-property-management-service": "premisave", "premisave-messenger-service": "premisave",
     "premisave-developer-service": "premisave", "premisave-ai-service": "premisave",
@@ -35,6 +36,7 @@ CARDS = {
     "mpesa-ai-agent": "agentx", "nawassco_flutter_frontend": "earlier", "nawassco_node_backend": "earlier",
 }
 FALLBACK = {
+    "garbigo-ai-service": "Garbigo AI: the assistant in every role's menu. It uses the person's own sign in and asks before it changes anything.",
     "mpesa-ai-agent": "Daraja Agent-X: chat with an assistant, approve on your phone and pay inside M-Pesa.",
     "nawassco_flutter_frontend": "Flutter app for NAWASSCO: sign in, profile, admin dashboard, dark mode, all platforms.",
     "nawassco_node_backend": "Node.js and TypeScript backend for the NAWASSCO app.",

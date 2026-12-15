@@ -20,7 +20,7 @@ GROUPS = [
     ("Cloud and tooling", [("Oracle Cloud", GREY, None, None), ("Google Cloud", "4285F4", "googlecloud", "white"), ("Docker", "2496ED", "docker", "white"),
                            ("GitHub Actions", "2088FF", "githubactions", "white"), ("Git", "F05032", "git", "white"),
                            ("Linux", "FCC624", "linux", "black")]),
-    ("AI", [("Claude", "D97757", "claude", "white"), ("DeepSeek", "4D6BFE", "deepseek", "white"), ("OpenAI", GREY, None, None)]),
+    ("AI", [("Claude", "D97757", "claude", "white"), ("OpenAI", GREY, None, None), ("DeepSeek", "4D6BFE", "deepseek", "white"), ("Grok", GREY, None, None)]),
 ]
 
 
